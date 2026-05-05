@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Lista de Alunos</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.container {
+  width: 400px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+}
+
+input {
+  width: 70%;
+  padding: 10px;
+  margin-right: 5px;
+}
+
+button {
+  padding: 10px;
+  cursor: pointer;
+}
+
+ul {
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 10px;
+}
+
+li:nth-child(even) {
+  background: #f2f2f2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Cadastro de Alunos</h2>
+  
+  <input type="text" id="nome" placeholder="Digite o nome">
+  <button onclick="salvar()">Adicionar</button>
+
+  <ul id="lista"></ul>
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyGVD4U35mOG_8nFa--DfH-Cf9IiGdSE2Yvb6RVR4ycghVGiqVSSalgyr1wl5u6vnxK/exec";
+
+async function salvar() {
+  const nome = document.getElementById("nome").value;
+
+  if (!nome) return alert("Digite um nome!");
+
+  await fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({ nome })
+  });
+
+  document.getElementById("nome").value = "";
+  carregar();
+}
+
+async function carregar() {
+  const resposta = await fetch(API_URL + "?action=listar");
+  const dados = await resposta.json();
+
+  const lista = document.getElementById("lista");
+  lista.innerHTML = "";
+
+  dados.forEach(nome => {
+    const li = document.createElement("li");
+    li.textContent = nome;
+    lista.appendChild(li);
+  });
+}
+
+carregar();
+</script>
+
+</body>
+</html>
